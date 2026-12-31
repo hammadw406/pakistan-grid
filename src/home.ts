@@ -78,11 +78,6 @@ function turn(n: number) {
 $('#prev').addEventListener('click', () => turn(at - 1)); $('#following').addEventListener('click', () => turn(at + 1))
 turn(1)
 
-/* ---- The report: a reader on a computer, its cover on a phone ---- */
-const PDF = './report/Pakistan-Grid-Report.pdf', paper = $('.paper')
-new IntersectionObserver(([x], o) => {
-  if (!x.isIntersecting) return
-  o.disconnect()
-  paper.innerHTML = navigator.pdfViewerEnabled && matchMedia('(min-width: 821px)').matches
-    ? `<iframe src="${PDF}#view=FitH" title="Project report"></iframe>` : `<a href="${PDF}"><img src="./report/cover.webp" alt="Cover of the report" width="900" height="1273"></a>`
-}, { rootMargin: '300px' }).observe(paper)
+/* ---- The report, page by page ---- */
+const PAGES = 15
+$('.paper').innerHTML = Array.from({ length: PAGES }, (_, i) => `<img src="./report/page-${String(i + 1).padStart(2, '0')}.webp" alt="Report page ${i + 1} of ${PAGES}" width="1240" height="1754" loading="lazy">`).join('')
