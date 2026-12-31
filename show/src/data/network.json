@@ -1,0 +1,46 @@
+{
+  "maxMismatch": 0.35,
+  "nodes": [
+    {"id":"tarbela","name":"Tarbela","lat":34.09,"lon":72.70,"gen":1452,"load":0},
+    {"id":"mangla","name":"Mangla","lat":33.14,"lon":73.64,"gen":1000,"load":0},
+    {"id":"chashma","name":"Chashma","lat":32.39,"lon":71.46,"gen":1200,"load":0},
+    {"id":"sahiwal","name":"Sahiwal","lat":30.66,"lon":73.10,"gen":2200,"load":0},
+    {"id":"peshawar","name":"Peshawar","lat":34.01,"lon":71.58,"gen":0,"load":1100},
+    {"id":"islamabad","name":"Islamabad","lat":33.68,"lon":73.05,"gen":0,"load":1400},
+    {"id":"lahore","name":"Lahore","lat":31.55,"lon":74.34,"gen":0,"load":3300},
+    {"id":"faisalabad","name":"Faisalabad","lat":31.42,"lon":73.08,"gen":0,"load":2082},
+    {"id":"multan","name":"Multan","lat":30.20,"lon":71.47,"gen":0,"load":2100},
+    {"id":"quetta","name":"Quetta","lat":30.18,"lon":66.99,"gen":0,"load":400},
+    {"id":"guddu","name":"Guddu","lat":28.42,"lon":69.70,"gen":0,"load":0},
+    {"id":"sukkur","name":"Sukkur","lat":27.70,"lon":68.86,"gen":0,"load":300},
+    {"id":"hyderabad","name":"Hyderabad","lat":25.39,"lon":68.37,"gen":631,"load":301},
+    {"id":"karachi","name":"Karachi","lat":24.86,"lon":67.01,"gen":3100,"load":700},
+    {"id":"thar","name":"Thar","lat":24.80,"lon":70.30,"gen":2100,"load":0}
+  ],
+  "edges": [
+    {"a":"peshawar","b":"tarbela","cap":2000},
+    {"a":"tarbela","b":"islamabad","cap":2500},
+    {"a":"islamabad","b":"mangla","cap":2500},
+    {"a":"mangla","b":"lahore","cap":2500},
+    {"a":"tarbela","b":"faisalabad","cap":2500},
+    {"a":"chashma","b":"peshawar","cap":2000},
+    {"a":"chashma","b":"faisalabad","cap":2500},
+    {"a":"faisalabad","b":"lahore","cap":3000},
+    {"a":"faisalabad","b":"multan","cap":3000},
+    {"a":"lahore","b":"sahiwal","cap":3500},
+    {"a":"sahiwal","b":"multan","cap":3000},
+    {"a":"multan","b":"guddu","cap":2600},
+    {"a":"guddu","b":"sukkur","cap":5000},
+    {"a":"sukkur","b":"hyderabad","cap":5000},
+    {"a":"hyderabad","b":"karachi","cap":4000},
+    {"a":"hyderabad","b":"thar","cap":3500},
+    {"a":"guddu","b":"quetta","cap":1000},
+    {"a":"hyderabad","b":"lahore","cap":4000,"dc":2400}
+  ],
+  "backup": [
+    {"a":"sukkur","b":"multan","cap":2600},
+    {"a":"quetta","b":"multan","cap":1000},
+    {"a":"karachi","b":"sukkur","cap":3500},
+    {"a":"thar","b":"multan","cap":2600}
+  ]
+}
