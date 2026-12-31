@@ -9,9 +9,9 @@
 <meta property="og:description" content="Graphs and the 2023 Pakistan blackout. CS210 Data Structures, National University of Technology.">
 <meta property="og:image" content="https://hammadw406.github.io/pakistan-grid/img/share.jpg">
 <link rel="icon" href="./img/nutech.png">
-  <script type="module" crossorigin src="./assets/home-BeO_Ch0K.js"></script>
+  <script type="module" crossorigin src="./assets/home-C-V-MTY3.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
-  <link rel="stylesheet" crossorigin href="./assets/home-CGyEHX_q.css">
+  <link rel="stylesheet" crossorigin href="./assets/home-CLHcPv89.css">
 </head>
 <body>
 <header class="top" id="top">
@@ -24,13 +24,13 @@
 <section class="title">
   <h1>The Morning Pakistan Switched Off</h1>
   <p class="sub">Graphs and the 2023 Pakistan blackout</p>
-  <p class="lead">On 23 January 2023 the power grid failed and nearly 220 million people lost electricity. We modelled the grid as a graph to show how, in our model, one broken line can stop the whole country, and how 4 extra lines prevent it.</p>
+  <p class="lead">On 23 January 2023 nearly 220 million people in Pakistan lost electricity. We made a small model of the power grid as a graph. It shows how one broken line can stop the whole country, and how 4 extra lines can prevent it.</p>
   <ul class="jump"><li><a href="#presentation">3D presentation</a></li><li><a href="#video">Video</a></li><li><a href="#slides">Slides</a></li><li><a href="#report">Report</a></li><li><a href="#method">Method and results</a></li><li><a href="#files">Files and code</a></li></ul>
 </section>
 
 <section id="presentation" class="wide">
   <h2>3D presentation</h2>
-  <p>This is the presentation we show in class, running live in the browser. Press Start, then use the buttons below the picture. On a computer, the left and right arrow keys also work.</p>
+  <p>This is our class presentation. Press Start, then press Next to move forward. On a computer you can also use the arrow keys.</p>
   <div class="player">
     <div class="screen">
       <button class="start"><img src="./img/lit.webp" alt="3D map of Pakistan with its power lines" width="1920" height="1080"><span>Start the presentation</span></button>
@@ -90,7 +90,8 @@
 <section id="report">
   <h2>Project report</h2>
   <div>
-    <p>The full report: the problem, the graph, its operations, the method, the results and the limits. 15 pages, scroll inside the box to read it.</p>
+    <p>Our full report, 13 pages. Scroll inside the box to read it. On the contents page, click any line to go to that part.</p>
+    <p class="go"><button id="contents">Go to contents</button></p>
     <div class="paper" tabindex="0" role="region" aria-label="Report pages"></div>
     <p><a href="./report/Pakistan-Grid-Report.pdf">Open the report</a> (PDF) or <a href="./report/Pakistan-Grid-Report.docx" download>download it as a Word file</a></p>
   </div>
@@ -100,23 +101,22 @@
   <h2>Method and results</h2>
   <div>
     <ol>
-      <li>We read the official inquiry report to find what failed, when, and how much power was flowing.</li>
-      <li>We turned the grid into a graph. 15 cities and stations are the nodes, and 18 transmission lines are the edges.</li>
-      <li>We stored the graph as an adjacency list, so each city keeps a list of its neighbours.</li>
-      <li>We removed one line and used breadth-first search (BFS) to see which places were still connected.</li>
-      <li>If a separated part made far more or far less power than it needed (more than 35% difference), we counted it as dark.</li>
-      <li>We checked the load on every remaining line. A line above its limit also switches off. We repeated these checks until nothing changed.</li>
-      <li>We did this for each of the 18 lines. Then we added 4 backup lines and tested all 22.</li>
+      <li>We read the official inquiry report and took the main facts.</li>
+      <li>We made a graph with 15 places (nodes) and 18 power lines (edges).</li>
+      <li>We broke one line and used BFS to see which places were still connected.</li>
+      <li>We checked every separate part. If the power made and the power needed differed by more than 35%, that part went dark.</li>
+      <li>We checked every line that was left. If a line had too much power, it broke too. We repeated this until nothing changed.</li>
+      <li>We did this for all 18 lines. Then we added 4 backup lines and tested again.</li>
     </ol>
     <table class="results">
       <thead><tr><th scope="col">Test</th><th scope="col">Original grid</th><th scope="col">With 4 backup lines</th></tr></thead>
       <tbody>
         <tr><th scope="row">Places with power after the Guddu to Multan line fails</th><td>0 of 15</td><td>15 of 15</td></tr>
-        <tr><th scope="row">Single lines that can black out everything</th><td>4 of 18</td><td>0 of 22</td></tr>
+        <tr><th scope="row">Single lines that can switch off everything</th><td>4 of 18</td><td>0 of 22</td></tr>
         <tr><th scope="row">Critical nodes (removing one splits the graph)</th><td>Guddu, Hyderabad</td><td>None</td></tr>
       </tbody>
     </table>
-    <p class="small">This is a simplified teaching model. The national totals come from NEPRA’s inquiry report. The split between cities and most line limits are our own values. In our model the direct line to Lahore switches off because it is overloaded. In the real event it stopped because the southern system became unstable.</p>
+    <p class="small">This is a small model for learning. The national totals come from the NEPRA inquiry report. We chose the power of each city and most line limits ourselves. In our model the direct line to Lahore stops because it gets too much power. In the real event it stopped because the system in the south became unstable.</p>
   </div>
 </section>
 
