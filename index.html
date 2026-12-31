@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Morning Pakistan Switched Off | CS210 Data Structures, NUTECH</title>
+<meta name="description" content="CS210 Data Structures presentation on graphs, applied to the 2023 Pakistan blackout. 3D presentation, video, slides, report and code.">
+<meta property="og:title" content="The Morning Pakistan Switched Off">
+<meta property="og:description" content="Graphs and the 2023 Pakistan blackout. CS210 Data Structures, National University of Technology.">
+<meta property="og:image" content="https://hammadw406.github.io/pakistan-grid/img/share.jpg">
+<link rel="icon" href="./img/nutech.png">
+  <script type="module" crossorigin src="./assets/home-sTpBqbAb.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
+  <link rel="stylesheet" crossorigin href="./assets/home-CAygXtNP.css">
+</head>
+<body>
+<header class="top" id="top">
+  <img src="./img/nutech.png" alt="NUTECH logo" width="56" height="56">
+  <p><b>National University of Technology</b><br>Department of Artificial Intelligence</p>
+  <p class="course">CS210 Data Structures<br>BS-AI 2025 (A), December 2026</p>
+</header>
+
+<main>
+<section class="title">
+  <h1>The Morning Pakistan Switched Off</h1>
+  <p class="sub">Graphs and the 2023 Pakistan blackout</p>
+  <p class="lead">On 23 January 2023 the power grid failed and nearly 220 million people lost electricity. We modelled the grid as a graph to show how, in our model, one broken line can stop the whole country, and how 4 extra lines prevent it.</p>
+  <ul class="jump"><li><a href="#presentation">3D presentation</a></li><li><a href="#video">Video</a></li><li><a href="#slides">Slides</a></li><li><a href="#report">Report</a></li><li><a href="#method">Method and results</a></li><li><a href="#files">Files and code</a></li></ul>
+</section>
+
+<section id="presentation" class="wide">
+  <h2>3D presentation</h2>
+  <p>This is the presentation we show in class, running live in the browser. Press Start, then use the buttons below the picture. On a computer, the left and right arrow keys also work.</p>
+  <div class="player">
+    <div class="screen">
+      <button class="start"><img src="./img/lit.webp" alt="3D map of Pakistan with its power lines" width="1920" height="1080"><span>Start the presentation</span></button>
+      <p class="wait" role="status" hidden>Loading the map</p>
+    </div>
+    <div class="controls" hidden>
+      <button class="solid" data-do="back">Back</button>
+      <ol class="parts" aria-label="Jump to a part"></ol>
+      <button class="solid" data-do="next">Next</button>
+      <div class="more">
+        <button data-do="replay">Replay scene</button>
+        <button data-do="free">Break a line yourself</button>
+        <button data-do="backup" hidden>Add backup lines</button>
+        <button data-do="fullscreen">Full screen</button>
+      </div>
+    </div>
+  </div>
+  <p class="small" id="tip" hidden></p>
+</section>
+
+<section id="members">
+  <h2>Group members</h2>
+  <div>
+    <table>
+      <thead><tr><th scope="col">Name</th><th scope="col">Roll number</th><th scope="col">Part</th></tr></thead>
+      <tbody>
+        <tr><td>Waqar Ahmed</td><td>F25607101</td><td>Opening and ending</td></tr>
+        <tr><td>M. Hammad</td><td>F25607151</td><td>The problem</td></tr>
+        <tr><td>Abdul Rehman</td><td>F25607113</td><td>Why a graph</td></tr>
+        <tr><td>Abid Haider</td><td>F25607121</td><td>The operations</td></tr>
+        <tr><td>M. Umair</td><td>F25607105</td><td>Why the grid fell, and alternatives</td></tr>
+        <tr><td>M. Abdullah</td><td>F25607141</td><td>The fix and improvements</td></tr>
+      </tbody>
+    </table>
+    <p>Submitted to <b>Ms. Attia Shabbir</b></p>
+  </div>
+</section>
+
+<section id="video">
+  <h2>Video</h2>
+  <div>
+    <p>The whole presentation in 2 minutes 52 seconds, without sound (25 MB).</p>
+    <video controls playsinline preload="none" poster="./img/poster.webp" width="1920" height="1080"><source src="./video/pakistan-grid.mp4" type="video/mp4"><a href="./video/pakistan-grid.mp4">Download the video</a></video>
+  </div>
+</section>
+
+<section id="slides">
+  <h2>Slides</h2>
+  <div>
+    <p>The PowerPoint version, 20 slides.</p>
+    <figure><img id="slide" src="./slides/01.webp" alt="" width="1600" height="900" loading="lazy"></figure>
+    <div class="turn"><button class="solid" id="prev">Previous</button><p id="at" aria-live="polite"></p><button class="solid" id="following">Next slide</button></div>
+    <p><a href="./files/presentation.pptx" download>Download the slides</a> (PowerPoint, 3 MB)</p>
+  </div>
+</section>
+
+<section id="report">
+  <h2>Project report</h2>
+  <div>
+    <p>The full report: the problem, the graph, its operations, the method, the results and the limits.</p>
+    <div class="paper"></div>
+    <p><a href="./report/Pakistan-Grid-Report.pdf">Open the report</a> (PDF) or <a href="./report/Pakistan-Grid-Report.docx" download>download it as a Word file</a></p>
+  </div>
+</section>
+
+<section id="method">
+  <h2>Method and results</h2>
+  <div>
+    <ol>
+      <li>We read the official inquiry report to find what failed, when, and how much power was flowing.</li>
+      <li>We turned the grid into a graph. 15 cities and stations are the nodes, and 18 transmission lines are the edges.</li>
+      <li>We stored the graph as an adjacency list, so each city keeps a list of its neighbours.</li>
+      <li>We removed one line and used breadth-first search (BFS) to see which places were still connected.</li>
+      <li>If a separated part made far more or far less power than it needed (more than 35% difference), we counted it as dark.</li>
+      <li>We checked the load on every remaining line. A line above its limit also switches off. We repeated these checks until nothing changed.</li>
+      <li>We did this for each of the 18 lines. Then we added 4 backup lines and tested all 22.</li>
+    </ol>
+    <table class="results">
+      <thead><tr><th scope="col">Test</th><th scope="col">Original grid</th><th scope="col">With 4 backup lines</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Places with power after the Guddu to Multan line fails</th><td>0 of 15</td><td>15 of 15</td></tr>
+        <tr><th scope="row">Single lines that can black out everything</th><td>4 of 18</td><td>0 of 22</td></tr>
+        <tr><th scope="row">Critical nodes (removing one splits the graph)</th><td>Guddu, Hyderabad</td><td>None</td></tr>
+      </tbody>
+    </table>
+    <p class="small">This is a simplified teaching model. The national totals come from NEPRA’s inquiry report. The split between cities and most line limits are our own values. In our model the direct line to Lahore switches off because it is overloaded. In the real event it stopped because the southern system became unstable.</p>
+  </div>
+</section>
+
+<section id="files">
+  <h2>Files and code</h2>
+  <div>
+    <table>
+      <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/hammadw406/pakistan-grid">GitHub repository</a></td><td>The code of this website and the 3D presentation</td></tr>
+        <tr><td><a href="./files/grid.py" download>grid.py</a></td><td>The graph and its operations in Python. Run it with <code>python grid.py</code></td></tr>
+        <tr><td><a href="https://github.com/hammadw406/pakistan-grid/releases/latest">Windows app</a></td><td>The 3D presentation as a program that works without internet</td></tr>
+      </tbody>
+    </table>
+    <p>Sources: <a href="https://nepra.org.pk/publications/Reports/Jan%2023%20Blackout%20Report.pdf">NEPRA inquiry report</a>, <a href="https://profit.pakistantoday.com.pk/2023/02/17/report-sent-to-cabinet-as-probe-into-country-wide-breakdown-completed">Profit</a>, <a href="https://en.wikipedia.org/wiki/2023_Pakistan_blackout">Wikipedia</a>, <a href="https://arxiv.org/abs/1002.2268">Hines and others</a>. Map outline from <a href="https://www.naturalearthdata.com">Natural Earth</a>.</p>
+  </div>
+</section>
+</main>
+<footer><p>National University of Technology, Department of Artificial Intelligence<br>CS210 Data Structures, December 2026</p><p><a href="#top">Back to top</a></p></footer>
+</body>
+</html>
