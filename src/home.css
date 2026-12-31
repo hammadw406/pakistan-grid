@@ -41,14 +41,15 @@ footer { max-width: 76rem; margin: 0 auto; padding: 1.6rem clamp(1.1rem, 4vw, 3r
 ol:not(.parts) { padding-left: 1.4rem; } ol:not(.parts) li + li { margin-top: .55rem; } ol:not(.parts) li { padding-left: .3rem; }
 video, figure { margin-top: 1rem; } video { width: 100%; background: #e9eef3; } figure { aspect-ratio: 16 / 9; } #slide { width: 100%; }
 .turn { display: flex; align-items: center; justify-content: space-between; margin-top: .9rem; } .turn p { margin: 0; }
-.paper { margin-top: 1rem; height: min(52rem, 86vh); overflow-y: auto; background: #e4e7ea; border: 1px solid var(--rule); padding: 1rem; } .paper img { width: 100%; max-width: 44rem; margin: 0 auto 1rem; background: #fff; } .paper img:last-child { margin-bottom: 0; }
+.paper { margin-top: 1rem; height: min(52rem, 86vh); overflow-y: auto; background: #e4e7ea; border: 1px solid var(--rule); padding: 1rem; } .sheet { position: relative; max-width: 44rem; margin: 0 auto 1rem; } .sheet:last-child { margin-bottom: 0; } .sheet img { width: 100%; background: #fff; }
+.sheet a { position: absolute; } .sheet a:hover { background: rgb(22 24 27 / .1); } .sheet a:focus-visible { outline-offset: 0; } .go button { background: none; border: 0; padding: .45rem 0; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
 
 @media (max-width: 820px) {
   .top { flex-wrap: wrap; } .top .course { margin: 0; text-align: left; width: 100%; } section { display: block; } section h2 { margin-bottom: .7rem; }
   .player { min-width: 0; width: 100%; } .player:not(.big) .controls { grid-template-columns: 1fr 1fr; } .player:not(.big) .parts { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; } .parts button { padding: .5rem .2rem .35rem; white-space: nowrap; } .player:not(.big) .controls [data-do=next] { grid-column: 2; }
   .top p:not(.course) { flex: 1; min-width: 0; } .jump { gap: 0 1.7rem; } .jump a { display: inline-block; padding: .55rem 0; }
   #members :is(th, td):nth-child(-n+2) { white-space: nowrap; } #members :is(th, td) { padding-right: .7rem; } #members :is(th, td):last-child { padding-right: 0; } #members table { font-size: .93rem; } .player.free:not(.big) .controls [data-do=next] { grid-column: 1 / -1; }
-  .paper { height: 72vh; padding: .5rem; } .paper img { margin-bottom: .5rem; }
+  .paper { height: 72vh; padding: .5rem; } .sheet { margin-bottom: .5rem; }
   th, td { padding-right: .7rem; } table { font-size: .98rem; }
 }
 /* a phone held upright: full screen turns the player on its side */

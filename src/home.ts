@@ -1,5 +1,6 @@
 import '@fontsource-variable/libre-franklin'
 import './home.css'
+import report from './report.json'
 
 const $ = <T extends HTMLElement = HTMLElement>(q: string, from: ParentNode = document) => from.querySelector<T>(q)!
 const all = <T extends HTMLElement = HTMLElement>(q: string, from: ParentNode = document) => [...from.querySelectorAll<T>(q)]
@@ -78,6 +79,17 @@ function turn(n: number) {
 $('#prev').addEventListener('click', () => turn(at - 1)); $('#following').addEventListener('click', () => turn(at + 1))
 turn(1)
 
-/* ---- The report, page by page ---- */
-const PAGES = 15
-$('.paper').innerHTML = Array.from({ length: PAGES }, (_, i) => `<img src="./report/page-${String(i + 1).padStart(2, '0')}.webp" alt="Report page ${i + 1} of ${PAGES}" width="1240" height="1754" loading="lazy">`).join('')
+/* ---- The report, page by page. The entries of its contents page can be clicked. ---- */
+const paper = $('.paper')
+paper.innerHTML = Array.from({ length: report.pages }, (_, i) => `<div class="sheet"><img src="./report/page-${String(i + 1).padStart(2, '0')}.webp" alt="Report page ${i + 1} of ${report.pages}" width="1240" height="1754" loading="lazy">${i === 1 ? report.contents.map((c, k) => `<a href="./report/Pakistan-Grid-Report.pdf#page=${c.page}" data-entry="${k}" style="left:${c.x - .8}%;right:${12.1 - .8}%;top:${c.y}%;height:${c.h}%" aria-label="${c.title}, page ${c.page - 2}"></a>`).join('') : ''}</div>`).join('')
+const sheets = all('.sheet', paper)
+/** Scrolls inside the box only, so the rest of the website stays where it is. */
+function openAt(page: number, percent = 0) {
+  const s = sheets[page - 1], y = s.getBoundingClientRect().top - paper.getBoundingClientRect().top - paper.clientTop + paper.scrollTop
+  paper.scrollTo({ top: Math.max(0, y + s.offsetHeight * percent / 100 - 14), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+}
+paper.addEventListener('click', e => {
+  const a = (e.target as HTMLElement).closest<HTMLElement>('[data-entry]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return
+  e.preventDefault(); const c = report.contents[+a.dataset.entry!]; openAt(c.page, c.to)
+})
+$('#contents').addEventListener('click', () => openAt(2))
